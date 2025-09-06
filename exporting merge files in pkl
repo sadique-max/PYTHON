@@ -1,0 +1,648 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "82ac86e9-1956-4010-931e-f9031cb7fe77",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# importing orders_products_combined data\n",
+    "import pandas as pd\n",
+    "import numpy as np\n",
+    "import os\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "434970d0-ce8a-4306-b091-47e41d9776ab",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "path = (r'C:\\Users\\ashsa\\Desktop\\Instacart busket analysis')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "d004c4d0-1598-4b44-b0e1-a30167d45361",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "file_path = os.path.join(path, '02 data', 'PREPARED DATA', 'orders_product_combined.pickle')\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 47,
+   "id": "56d9255d-f22f-4a07-8a1d-c884d31ba540",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# combining dataframe with product data\n",
+    "df_orders_products_combined = pd.read_pickle(r'C:\\Users\\ashsa\\Desktop\\Instacart busket analysis\\02 Data\\PREPARED DATA\\orders_products_combined.pkl') "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 41,
+   "id": "2f4e8b6f-aab5-498d-8e37-fa580cdd0d31",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>order_id</th>\n",
+       "      <th>user_id</th>\n",
+       "      <th>eval_set</th>\n",
+       "      <th>order_number</th>\n",
+       "      <th>order_dow</th>\n",
+       "      <th>order_hour_of_day</th>\n",
+       "      <th>days_since_prior_order</th>\n",
+       "      <th>product_id</th>\n",
+       "      <th>add_to_cart_order</th>\n",
+       "      <th>reordered</th>\n",
+       "      <th>_merge</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>1</td>\n",
+       "      <td>112108</td>\n",
+       "      <td>train</td>\n",
+       "      <td>4</td>\n",
+       "      <td>4</td>\n",
+       "      <td>10</td>\n",
+       "      <td>9.0</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>left_only</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>2</td>\n",
+       "      <td>202279</td>\n",
+       "      <td>prior</td>\n",
+       "      <td>3</td>\n",
+       "      <td>5</td>\n",
+       "      <td>9</td>\n",
+       "      <td>8.0</td>\n",
+       "      <td>33120.0</td>\n",
+       "      <td>1.0</td>\n",
+       "      <td>1.0</td>\n",
+       "      <td>both</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>2</td>\n",
+       "      <td>202279</td>\n",
+       "      <td>prior</td>\n",
+       "      <td>3</td>\n",
+       "      <td>5</td>\n",
+       "      <td>9</td>\n",
+       "      <td>8.0</td>\n",
+       "      <td>28985.0</td>\n",
+       "      <td>2.0</td>\n",
+       "      <td>1.0</td>\n",
+       "      <td>both</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>3</th>\n",
+       "      <td>2</td>\n",
+       "      <td>202279</td>\n",
+       "      <td>prior</td>\n",
+       "      <td>3</td>\n",
+       "      <td>5</td>\n",
+       "      <td>9</td>\n",
+       "      <td>8.0</td>\n",
+       "      <td>9327.0</td>\n",
+       "      <td>3.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>both</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>4</th>\n",
+       "      <td>2</td>\n",
+       "      <td>202279</td>\n",
+       "      <td>prior</td>\n",
+       "      <td>3</td>\n",
+       "      <td>5</td>\n",
+       "      <td>9</td>\n",
+       "      <td>8.0</td>\n",
+       "      <td>45918.0</td>\n",
+       "      <td>4.0</td>\n",
+       "      <td>1.0</td>\n",
+       "      <td>both</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "   order_id  user_id eval_set  order_number  order_dow  order_hour_of_day  \\\n",
+       "0         1   112108    train             4          4                 10   \n",
+       "1         2   202279    prior             3          5                  9   \n",
+       "2         2   202279    prior             3          5                  9   \n",
+       "3         2   202279    prior             3          5                  9   \n",
+       "4         2   202279    prior             3          5                  9   \n",
+       "\n",
+       "   days_since_prior_order  product_id  add_to_cart_order  reordered     _merge  \n",
+       "0                     9.0         NaN                NaN        NaN  left_only  \n",
+       "1                     8.0     33120.0                1.0        1.0       both  \n",
+       "2                     8.0     28985.0                2.0        1.0       both  \n",
+       "3                     8.0      9327.0                3.0        0.0       both  \n",
+       "4                     8.0     45918.0                4.0        1.0       both  "
+      ]
+     },
+     "execution_count": 41,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df_orders_products_combined.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "5b32feb2-cd87-46ef-96c4-eead1299c502",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "path = (r'C:\\Users\\ashsa\\Desktop\\Instacart busket analysis')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "id": "6000929b-7547-4bb1-b700-4d1f60353c6c",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "path = r'C:\\Users\\ashsa\\Desktop\\Instacart busket analysis'"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "id": "4551acdc-5b2e-4ad1-a9a8-9d8bb6f9e3ad",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "folder = os.path.join(path, '02 Data', 'PREPARED DATA')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 48,
+   "id": "c63b6002-b434-4d7d-8fa4-a9b0e217c444",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "['departments.csv', 'departments_wrangled.csv', 'orders.csv', 'orders_products_combined.pkl', 'orders_products_prior.csv', 'orders_wrangled.csv', 'products_cleaned.csv']\n"
+     ]
+    }
+   ],
+   "source": [
+    "# list of folder contents\n",
+    "print(os.listdir(folder))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "id": "9bd9fa49-7897-426f-bafa-bb5d0d6c6073",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Define base path\n",
+    "base_path = r'C:\\Users\\ashsa\\Desktop\\Instacart busket analysis'"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 23,
+   "id": "8eca2906-bf75-4fd5-8eb8-2877cf18d136",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "products_path = os.path.join(base_path, '02 Data', 'Original Data', 'products.csv')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 24,
+   "id": "57690faa-1ce9-497a-8dde-6b442671b0d8",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df_prods = pd.read_csv(products_path)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 25,
+   "id": "d7ddc880-8ed4-4afe-904b-307cb07ea0be",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Drop duplicates\n",
+    "df_prods_clean = df_prods.drop_duplicates()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 26,
+   "id": "5c6f4b42-c356-4a44-a60d-3f20ab2bbade",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "prepared_path = os.path.join(base_path, '02 Data', 'PREPARED DATA')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 27,
+   "id": "5aa0d3d9-1e01-40fe-9ab4-cb4a33c51b3a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Save cleaned version\n",
+    "df_prods_clean.to_csv(os.path.join(prepared_path, 'products_cleaned.csv'), index=False)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 49,
+   "id": "142e953f-837a-46ae-8248-4ca69cdc2268",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "['.ipynb_checkpoints', 'departments.csv', 'orders.csv', 'products.csv', 'Untitled.ipynb']\n"
+     ]
+    }
+   ],
+   "source": [
+    "# list of original data folder contents\n",
+    "print(os.listdir(os.path.join(base_path, '02 Data', 'Original Data')))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 30,
+   "id": "8a61c00c-01d1-45dd-a207-d793a079c018",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df_prods_clean.to_csv(os.path.join(prepared_path, 'products_cleaned.csv'), index=False)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 31,
+   "id": "3eaba0d0-23df-4702-a8bf-6c5de3c9ac21",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df_orders_products = pd.read_pickle(os.path.join(prepared_path, 'orders_products_combined.pkl'))\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 34,
+   "id": "e2f4b124-03ef-4be8-a388-85f29ef2b59f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df_orders_products = df_orders_products.drop(columns=['_merge'])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 35,
+   "id": "a9879459-dbc7-4c26-a335-29fcb86043da",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df_merged = df_orders_products.merge(df_prods_clean, on='product_id', how='left', indicator=True)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 37,
+   "id": "53ee62e0-1509-4a46-9f42-648b10811f64",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "(32640698, 10)"
+      ]
+     },
+     "execution_count": 37,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df_orders_products.shape"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 38,
+   "id": "93ccb5fa-6936-4c75-950d-13c1a239b252",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "(49688, 5)"
+      ]
+     },
+     "execution_count": 38,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df_prods_clean.shape"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 40,
+   "id": "218aa8b2-4962-4f6d-a589-7d6d31657dc0",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "_merge\n",
+       "both          32433030\n",
+       "left_only       208238\n",
+       "right_only           0\n",
+       "Name: count, dtype: int64"
+      ]
+     },
+     "execution_count": 40,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df_merged['_merge'].value_counts()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 51,
+   "id": "32bf5866-db1f-4aee-9214-556f0d23fe49",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>order_id</th>\n",
+       "      <th>user_id</th>\n",
+       "      <th>eval_set</th>\n",
+       "      <th>order_number</th>\n",
+       "      <th>order_dow</th>\n",
+       "      <th>order_hour_of_day</th>\n",
+       "      <th>days_since_prior_order</th>\n",
+       "      <th>product_id</th>\n",
+       "      <th>add_to_cart_order</th>\n",
+       "      <th>reordered</th>\n",
+       "      <th>product_name</th>\n",
+       "      <th>aisle_id</th>\n",
+       "      <th>department_id</th>\n",
+       "      <th>prices</th>\n",
+       "      <th>_merge</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>1</td>\n",
+       "      <td>112108</td>\n",
+       "      <td>train</td>\n",
+       "      <td>4</td>\n",
+       "      <td>4</td>\n",
+       "      <td>10</td>\n",
+       "      <td>9.0</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>left_only</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>2</td>\n",
+       "      <td>202279</td>\n",
+       "      <td>prior</td>\n",
+       "      <td>3</td>\n",
+       "      <td>5</td>\n",
+       "      <td>9</td>\n",
+       "      <td>8.0</td>\n",
+       "      <td>33120.0</td>\n",
+       "      <td>1.0</td>\n",
+       "      <td>1.0</td>\n",
+       "      <td>Organic Egg Whites</td>\n",
+       "      <td>86.0</td>\n",
+       "      <td>16.0</td>\n",
+       "      <td>11.3</td>\n",
+       "      <td>both</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>2</td>\n",
+       "      <td>202279</td>\n",
+       "      <td>prior</td>\n",
+       "      <td>3</td>\n",
+       "      <td>5</td>\n",
+       "      <td>9</td>\n",
+       "      <td>8.0</td>\n",
+       "      <td>28985.0</td>\n",
+       "      <td>2.0</td>\n",
+       "      <td>1.0</td>\n",
+       "      <td>Michigan Organic Kale</td>\n",
+       "      <td>83.0</td>\n",
+       "      <td>4.0</td>\n",
+       "      <td>13.4</td>\n",
+       "      <td>both</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>3</th>\n",
+       "      <td>2</td>\n",
+       "      <td>202279</td>\n",
+       "      <td>prior</td>\n",
+       "      <td>3</td>\n",
+       "      <td>5</td>\n",
+       "      <td>9</td>\n",
+       "      <td>8.0</td>\n",
+       "      <td>9327.0</td>\n",
+       "      <td>3.0</td>\n",
+       "      <td>0.0</td>\n",
+       "      <td>Garlic Powder</td>\n",
+       "      <td>104.0</td>\n",
+       "      <td>13.0</td>\n",
+       "      <td>3.6</td>\n",
+       "      <td>both</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>4</th>\n",
+       "      <td>2</td>\n",
+       "      <td>202279</td>\n",
+       "      <td>prior</td>\n",
+       "      <td>3</td>\n",
+       "      <td>5</td>\n",
+       "      <td>9</td>\n",
+       "      <td>8.0</td>\n",
+       "      <td>45918.0</td>\n",
+       "      <td>4.0</td>\n",
+       "      <td>1.0</td>\n",
+       "      <td>Coconut Butter</td>\n",
+       "      <td>19.0</td>\n",
+       "      <td>13.0</td>\n",
+       "      <td>8.4</td>\n",
+       "      <td>both</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "   order_id  user_id eval_set  order_number  order_dow  order_hour_of_day  \\\n",
+       "0         1   112108    train             4          4                 10   \n",
+       "1         2   202279    prior             3          5                  9   \n",
+       "2         2   202279    prior             3          5                  9   \n",
+       "3         2   202279    prior             3          5                  9   \n",
+       "4         2   202279    prior             3          5                  9   \n",
+       "\n",
+       "   days_since_prior_order  product_id  add_to_cart_order  reordered  \\\n",
+       "0                     9.0         NaN                NaN        NaN   \n",
+       "1                     8.0     33120.0                1.0        1.0   \n",
+       "2                     8.0     28985.0                2.0        1.0   \n",
+       "3                     8.0      9327.0                3.0        0.0   \n",
+       "4                     8.0     45918.0                4.0        1.0   \n",
+       "\n",
+       "            product_name  aisle_id  department_id  prices     _merge  \n",
+       "0                    NaN       NaN            NaN     NaN  left_only  \n",
+       "1     Organic Egg Whites      86.0           16.0    11.3       both  \n",
+       "2  Michigan Organic Kale      83.0            4.0    13.4       both  \n",
+       "3          Garlic Powder     104.0           13.0     3.6       both  \n",
+       "4         Coconut Butter      19.0           13.0     8.4       both  "
+      ]
+     },
+     "execution_count": 51,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# check the output\n",
+    "df_orders_products_combined.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 45,
+   "id": "30517c0d-85ad-48d5-bc45-ad35d1f7911f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df_ords_prods_merge = df_merged"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 50,
+   "id": "b0aefb49-6b63-457a-b174-b5f7728a8ae1",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# exporting data to pkl\n",
+    "df_ords_prods_merge.to_pickle(os.path.join(path, '02 Data', 'PREPARED DATA', 'orders_products_combined.pkl'))\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a2020ff6-f37b-4c27-9565-7645240a6849",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.12.7"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
